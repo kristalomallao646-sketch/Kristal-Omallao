@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLiving - Live Green, Waste Less</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f7f0;color:#222}
+header{background:#1a7a3a;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:#b7ff6e}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:white;border:1px solid white;padding:10px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+nav button.active{background:white;color:#1a7a3a}
+#loginBtn{background:#ffcc00;color:#222;border:none}
+.hero{background:#2ecc71;color:white;text-align:center;padding:40px 15px}
+.hero h1{font-size:34px}
+.hero p{margin:12px 0 18px}
+.hero button{background:white;color:#1a7a3a;border:none;padding:12px 20px;border-radius:25px;font-weight:800;cursor:pointer;margin:4px}
+.section{display:none;padding:20px 12px;max-width:1000px;margin:auto}
+.section.active{display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:white;padding:16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card button{background:#1a7a3a;color:white;border:none;padding:10px;border-radius:10px;width:100%;margin-top:10px;font-weight:700;cursor:pointer}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.filter button{padding:8px 12px;border-radius:20px;border:1px solid #1a7a3a;background:white;cursor:pointer}
+.filter button.active{background:#1a7a3a;color:white}
+.cart-box{background:#fff8d6;padding:14px;border-radius:12px;margin-top:15px}
+.quiz-box{background:white;padding:18px;border-radius:14px}
+.opt{display:block;width:100%;text-align:left;background:#f0f7f0;border:1px solid #ddd;padding:12px;border-radius:10px;margin:7px 0;cursor:pointer}
+.modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center;z-index:999}
+.modal.show{display:flex}
+.modal-content{background:white;padding:22px;border-radius:14px;width:90%;max-width:340px}
+.modal-content input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px}
+.modal-content button{width:100%;padding:12px;background:#1a7a3a;color:white;border:none;border-radius:10px;margin-top:10px;font-weight:700}
+.close{float:right;font-size:24px;cursor:pointer}
+.tracker{background:#1a7a3a;color:white;padding:18px;border-radius:14px;text-align:center;margin-top:15px}
+.tracker button{background:#ffcc00;border:none;padding:10px 14px;border-radius:20px;font-weight:800;margin:4px;cursor:pointer}
+.rrr{color:white;padding:18px;border-radius:14px}
+.banner{background:#0e5a2e;color:white;padding:18px;border-radius:14px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌿 Eco<span>Living</span></div>
+<nav>
+<button onclick="showPage('home')" id="btn-home" class="active">Home</button>
+<button onclick="showPage('shop')" id="btn-shop">Shop 🛒 <span id="cartCount">0</span></button>
+<button onclick="showPage('tips')" id="btn-tips">Tips</button>
+<button onclick="showPage('rrr')" id="btn-rrr">3Rs</button>
+<button onclick="showPage('quiz')" id="btn-quiz">Quiz</button>
+<button id="loginBtn" onclick="handleAuth()">Log In</button>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Live Green.<br>Waste Less. 🌱</h1>
+<p id="welcomeText">Small changes make a big difference for our planet.</p>
+<button onclick="showPage('quiz')">Take Eco Quiz →</button>
+<button onclick="showPage('rrr')" style="background:#ffcc00">Learn 3Rs ♻️</button>
+</div>
+
+<div id="home" class="section active">
+<h2>Welcome to EcoLiving!</h2>
+<p style="margin-top:8px">Track your waste, shop eco-friendly products, and learn how to protect nature.</p>
+<div class="tracker">
+<h3>♻️ Plastic Saved Tracker</h3>
+<h1 id="savedCount" style="font-size:42px">0</h1>
+<p>plastic bottles you have saved!</p>
+<button onclick="addSaved(1)">+1 Bottle</button>
+<button onclick="addSaved(5)">+5 Saved</button>
+<button onclick="resetSaved()" style="background:white">Reset</button>
+</div>
+<div class="banner">
+<h3>🌍 Why Should We Take Care of Nature?</h3>
+<p style="margin-top:8px;line-height:1.6">Clean air, clean water, and healthy soil all come from nature. When we throw trash anywhere, pollute rivers, and cut trees, we harm our own future. By reducing waste, recycling, and planting trees, we keep our home clean, safe, and beautiful.</p>
+<button onclick="showPage('tips')" style="background:white;color:#1a7a3a;border:none;padding:10px 16px;border-radius:20px;font-weight:800;margin-top:10px;cursor:pointer">See How To Help →</button>
+</div>
+<div class="cards">
+<div class="card"><h3>🛒 Eco Shop</h3><p>Reusable bottles, bags, bamboo straws, and more.</p><button onclick="showPage('shop')">Shop Now</button></div>
+<div class="card"><h3>💡 Zero Waste Tips</h3><p>Simple daily tips to reduce trash and keep nature clean.</p><button onclick="showPage('tips')">View Tips</button></div>
+<div class="card"><h3>♻️ Reduce, Reuse, Recycle</h3><p>Learn the 3 most important rules of eco living.</p><button onclick="showPage('rrr')">Learn 3Rs</button></div>
+<div class="card"><h3>🧠 Eco Quiz</h3><p>Test your knowledge and earn your Eco Badge!</p><button onclick="showPage('quiz')">Start Quiz</button></div>
+</div>
+</div>
+
+<div id="shop" class="section">
+<h2>🛒 Eco Shop</h2>
+<p>100% eco-friendly products. Click Add to Cart!</p>
+<div class="cards" id="shopList"></div>
+<div class="cart-box">
+<h3>Your Cart 🧺</h3>
+<div id="cartItems">Your cart is empty.</div>
+<h3 style="margin-top:10px">Total: ₱<span id="cartTotal">0</span></h3>
+<button onclick="checkout()" style="background:#1a7a3a;color:white;border:none;padding:11px;border-radius:10px;margin-top:10px;width:100%;font-weight:700">Checkout</button>
+<button onclick="clearCart()" style="background:#eee;border:none;padding:11px;border-radius:10px;margin-top:8px;width:100%">Clear Cart</button>
+</div>
+</div>
+
+<div id="tips" class="section">
+<h2>💡 Zero Waste Tips & How To Take Care of Nature</h2>
+<div class="filter">
+<button class="filter-btn active" onclick="filterTips('all',this)">All</button>
+<button class="filter-btn" onclick="filterTips('home',this)">🏠 Home</button>
+<button class="filter-btn" onclick="filterTips('food',this)">🍎 Food</button>
+<button class="filter-btn" onclick="filterTips('plastic',this)">🥤 Plastic</button>
+<button class="filter-btn" onclick="filterTips('nature',this)">🌍 Nature</button>
+<button class="filter-btn" onclick="filterTips('clean',this)">🧹 Clean Up</button>
+</div>
+<div class="cards" id="tipsList"></div>
+</div>
+
+<div id="rrr" class="section">
+<h2>♻️ Reduce, Reuse, Recycle</h2>
+<p style="margin-top:8px">The 3Rs are the golden rules. Remember in this order: Reduce first, Reuse second, Recycle last.</p>
+<div class="cards">
+<div class="rrr" style="background:#e74c3c"><h3>1. REDUCE ⬇️</h3><p>Use less. Buy only what you need.</p><p style="margin-top:8px">• Say NO to plastic bags and straws<br>• Buy in bulk to reduce packaging<br>• Use both sides of paper<br>• Bring your own container</p></div>
+<div class="rrr" style="background:#f39c12"><h3>2. REUSE 🔁</h3><p>Use things again and again.</p><p style="margin-top:8px">• Use reusable bottle and tote bag<br>• Turn old jars into plant pots<br>• Donate old clothes<br>• Repair before buying new</p></div>
+<div class="rrr" style="background:#27ae60"><h3>3. RECYCLE ♻️</h3><p>Turn old materials into something new.</p><p style="margin-top:8px">• Separate plastic, paper, glass, metal<br>• Drop bottles at recycling centers<br>• Compost fruit peels<br>• Buy recycled products</p></div>
+</div>
+<div class="banner">
+<h3>🌱 Reduce is the most powerful!</h3>
+<p style="margin-top:8px">One reusable bottle can save 167 plastic bottles every year!</p>
+<button onclick="showPage('quiz')" style="background:#ffcc00;border:none;padding:10px 16px;border-radius:20px;font-weight:800;margin-top:10px">Test What You Learned →</button>
+</div>
+</div>
+
+<div id="quiz" class="section">
+<h2>🧠 Eco Quiz</h2>
+<div class="quiz-box">
+<p id="quizProgress">Question 1 of 6</p>
+<h3 id="quizQ" style="margin:12px 0">Loading...</h3>
+<div id="quizOpts"></div>
+<div id="quizResult" style="font-weight:800;margin-top:12px;text-align:center"></div>
+<button id="nextBtn" onclick="nextQuiz()" style="display:none;background:#1a7a3a;color:white;border:none;padding:11px 16px;border-radius:10px;margin-top:10px">Next →</button>
+<button onclick="restartQuiz()" style="background:#eee;border:none;padding:11px 16px;border-radius:10px;margin-top:10px">Restart Quiz</button>
+</div>
+</div>
+
+<div id="loginModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<h2>Welcome Back! 🌿</h2>
+<p style="font-size:13px;color:#777">Log in to save your progress.</p>
+<input type="text" id="userName" placeholder="Your Name (e.g. Kristal)">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="doLogin()">Log In</button>
+</div>
+</div>
+
+<p style="text-align:center;padding:20px;color:#777">Made with 💚 for Mother Earth | EcoLiving © 2026</p>
+
+<script>
+var user = "";
+var cart = [];
+var saved = 0;
+
+var products = [
+{id:1, name:"Reusable Water Bottle", emoji:"💧", price:349, desc:"Stainless steel, 750ml, keeps cold for 24 hours"},
+{id:2, name:"Eco Tote Bag", emoji:"🛍️", price:149, desc:"Canvas bag, perfect replacement for plastic"},
+{id:3, name:"Bamboo Straw Set", emoji:"🎋", price:99, desc:"4 straws + brush + pouch"},
+{id:4, name:"Bamboo Toothbrush", emoji:"🪥", price:89, desc:"Biodegradable handle"},
+{id:5, name:"Beeswax Wrap", emoji:"🐝", price:199, desc:"Eco replacement for cling wrap"},
+{id:6, name:"Solar Power Bank", emoji:"☀️", price:899, desc:"Charge using sunlight"}
+];
+
+var tipsData = [
+{cat:"home", title:"Always Bring an Eco Bag", text:"Always bring a tote bag when shopping. How it helps: One tote bag can replace hundreds of plastic bags."},
+{cat:"plastic", title:"Say No to Single-Use Plastic", text:"Avoid plastic straws, spoons, cups, and bottles. How it helps: Plastic takes 450 years to decompose."},
+{cat:"food", title:"Plan Your Meals", text:"Plan your meals to avoid buying too much food. How it helps: Less food waste means less trash."},
+{cat:"food", title:"Compost Food Scraps", text:"Turn fruit peels into compost. How it helps: It reduces trash and makes soil healthy."},
+{cat:"home", title:"Use Refill Stations", text:"Refill shampoo and soap instead of buying a new bottle. How it helps: Less plastic bottles to throw away."},
+{cat:"plastic", title:"Use a Reusable Bottle", text:"Bring your own water bottle. How it helps: One bottle saves 167 plastic bottles every year."},
+{cat:"nature", title:"Plant a Tree", text:"Plant a tree in your yard or school. How it helps: Trees clean the air, give shade, and prevent floods."},
+{cat:"nature", title:"Save Water", text:"Turn off the faucet while brushing teeth. How it helps: Saves clean water and protects rivers."},
+{cat:"nature", title:"Save Electricity", text:"Turn off lights when not in use. How it helps: Less electricity means less pollution."},
+{cat:"nature", title:"Protect Animals", text:"Do not throw trash in rivers or seas. How it helps: Animals can live safely in a clean habitat."},
+{cat:"clean", title:"Join a Clean-Up Drive", text:"Join a barangay clean-up drive. How it helps: Removes trash from streets, rivers, and beaches."},
+{cat:"clean", title:"Segregate Your Trash", text:"Separate biodegradable, recyclable, and residual waste. How it helps: Makes recycling easier."},
+{cat:"clean", title:"Do Not Litter", text:"Always throw trash in the proper bin. How it helps: Keeps streets and beaches clean."},
+{cat:"clean", title:"Clean Your Surroundings", text:"Sweep your yard and clean canals. How it helps: Prevents flooding and mosquitoes."}
+];
+
+var quizData = [
+{q:"How many years does a plastic bottle take to decompose?", opts:["1 year","10 years","450 years","1000 years"], ans:2},
+{q:"What is the correct order of the 3Rs?", opts:["Recycle, Reuse, Reduce","Reduce, Reuse, Recycle","Reuse, Recycle, Reduce","Recycle, Reduce, Reuse"], ans:1},
+{q:"What can we do with food scraps?", opts:["Compost them","Burn them","Throw them in the canal","Nothing"], ans:0},
+{q:"Which bag is the most eco-friendly?", opts:["Plastic bag","Paper bag used once","Reusable tote bag","Plastic sachet"], ans:2},
+{q:"What should you do with extra food?", opts:["Throw it away","Share it or save it","Burn it","Leave it"], ans:1},
+{q:"How can you help keep nature clean?", opts:["Throw trash in the river","Join a clean-up drive and segregate trash","Cut all trees","Leave lights on"], ans:1}
+];
+var quizIndex = 0;
+var score = 0;
+
+function showPage(id){
+var sections = document.querySelectorAll('.section');
+for(var i=0;i<sections.length;i++){ sections[i].classList.remove('active'); }
+document.getElementById(id).classList.add('active');
+var btns = document.querySelectorAll('nav button');
+for(var j=0;j<btns.length;j++){ btns[j].classList.remove('active'); }
+var activeBtn = document.getElementById('btn-'+id);
+if(activeBtn){ activeBtn.classList.add('active'); }
+window.scrollTo(0,0);
+}
+
+function updateAuthUI(){
+var btn = document.getElementById('loginBtn');
+if(user !== ""){
+btn.textContent = "Log Out ("+user+")";
+document.getElementById('welcomeText').textContent = "Hello, "+user+"! Keep living green! 💚";
+} else {
+btn.textContent = "Log In";
+document.getElementById('welcomeText').textContent = "Small changes make a big difference for our planet.";
+}
+}
+function handleAuth(){
+if(user !== ""){
+if(confirm("Do you want to Log Out, "+user+"?")){ user=""; updateAuthUI(); alert("You are now logged out."); }
+} else {
+document.getElementById('loginModal').classList.add('show');
+}
+}
+function closeModal(){ document.getElementById('loginModal').classList.remove('show'); }
+function doLogin(){
+var name = document.getElementById('userName').value;
+if(name === ""){ alert("Please enter your name!"); return; }
+user = name;
+closeModal();
+updateAuthUI();
+alert("Welcome, "+name+"! You are now logged in! 🎉");
+}
+
+function renderShop(){
+var html = "";
+for(var i=0;i<products.length;i++){
+var p = products[i];
+html += '<div class="card"><div style="font-size:45px;text-align:center">'+p.emoji+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><p style="color:#1a7a3a;font-weight:800">₱'+p.price+'</p><button onclick="addToCart('+p.id+')">Add to Cart +</button></div>';
+}
+document.getElementById('shopList').innerHTML = html;
+}
+function addToCart(id){
+for(var i=0;i<products.length;i++){ if(products[i].id===id){ cart.push(products[i]); alert(products[i].name+" added to cart! 🛒"); } }
+renderCart();
+}
+function renderCart(){
+document.getElementById('cartCount').textContent = cart.length;
+var total = 0;
+for(var i=0;i<cart.length;i++){ total += cart[i].price; }
+document.getElementById('cartTotal').textContent = total;
+if(cart.length===0){ document.getElementById('cartItems').innerHTML = "Your cart is empty."; return; }
+var html = "";
+for(var j=0;j<cart.length;j++){
+html += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>'+cart[j].emoji+' '+cart[j].name+' - ₱'+cart[j].price+'</span><button onclick="removeItem('+j+')" style="background:#ff4444;color:white;border:none;padding:4px 8px;border-radius:6px;width:auto;margin:0">Remove</button></div>';
+}
+document.getElementById('cartItems').innerHTML = html;
+}
+function removeItem(i){ cart.splice(i,1); renderCart(); }
+function clearCart(){ cart=[]; renderCart(); }
+function checkout(){
+if(cart.length===0){ alert("Your cart is empty!"); return; }
+if(user===""){ alert("Please Log In first to checkout!"); document.getElementById('loginModal').classList.add('show'); return; }
+alert("Thank you "+user+"! Your order is confirmed! Total: ₱"+document.getElementById('cartTotal').textContent+" 🎉");
+clearCart();
+}
+
+function renderTips(filter){
+var html = "";
+for(var i=0;i<tipsData.length;i++){
+if(filter==="all" || tipsData[i].cat===filter){
+html += '<div class="card"><h3>'+tipsData[i].title+'</h3><p>'+tipsData[i].text+'</p><small style="color:#1a7a3a;font-weight:700">#'+tipsData[i].cat+'</small></div>';
+}
+}
+document.getElementById('tipsList').innerHTML = html;
+}
+function filterTips(cat, el){
+var btns = document.querySelectorAll('.filter-btn');
+for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); }
+el.classList.add('active');
+renderTips(cat);
+}
+
+function loadQuiz(){
+if(quizIndex>=quizData.length){
+document.getElementById('quizQ').textContent = "Quiz Finished!";
+document.getElementById('quizOpts').innerHTML = "";
+document.getElementById('quizProgress').textContent = "Result";
+var badge = score>=5 ? "🏆 Eco Champion!" : score>=3 ? "🌱 Eco Learner" : "🌍 Great start, you can do it!";
+document.getElementById('quizResult').innerHTML = "Your Score: "+score+" / 6<br>"+badge;
+document.getElementById('nextBtn').style.display = "none";
+return;
+}
+var q = quizData[quizIndex];
+document.getElementById('quizProgress').textContent = "Question "+(quizIndex+1)+" of 6 • Score: "+score;
+document.getElementById('quizQ').textContent = q.q;
+var html = "";
+for(var i=0;i<q.opts.length;i++){ html += '<button class="opt" onclick="answerQuiz('+i+')">'+q.opts[i]+'</button>'; }
+document.getElementById('quizOpts').innerHTML = html;
+document.getElementById('quizResult').textContent = "";
+document.getElementById('nextBtn').style.display = "none";
+}
+function answerQuiz(i){
+var correct = quizData[quizIndex].ans;
+if(i===correct){ score++; document.getElementById('quizResult').textContent = "Correct! ✅"; document.getElementById('quizResult').style.color = "green"; }
+else { document.getElementById('quizResult').textContent = "Wrong. Correct answer: "+quizData[quizIndex].opts[correct]+" ❌"; document.getElementById('quizResult').style.color = "red"; }
+var opts = document.querySelectorAll('.opt');
+for(var k=0;k<opts.length;k++){ opts[k].disabled = true; }
+document.getElementById('nextBtn').style.display = "inline-block";
+}
+function nextQuiz(){ quizIndex++; loadQuiz(); }
+function restartQuiz(){ quizIndex=0; score=0; loadQuiz(); }
+
+function addSaved(n){ saved+=n; document.getElementById('savedCount').textContent = saved; }
+function resetSaved(){ saved=0; document.getElementById('savedCount').textContent = "0"; }
+
+renderShop();
+renderCart();
+renderTips('all');
+loadQuiz();
+updateAuthUI();
+</script>
+</body>
+</html>
+
+
+    
